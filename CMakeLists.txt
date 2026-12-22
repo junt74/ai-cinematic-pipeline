@@ -1,0 +1,17 @@
+cmake_minimum_required(VERSION 3.20)
+project(ai_cinematic_pipeline LANGUAGES CXX)
+
+function(add_pipeline_tool target source)
+    add_executable(${target} ${source})
+    target_compile_features(${target} PRIVATE cxx_std_17)
+    set_target_properties(${target} PROPERTIES CXX_EXTENSIONS OFF)
+    if(MSVC)
+        target_compile_options(${target} PRIVATE /W4 /utf-8)
+    else()
+        target_compile_options(${target} PRIVATE -Wall -Wextra -Wpedantic)
+    endif()
+endfunction()
+
+add_pipeline_tool(pipeline_check src/check.cpp)
+enable_testing()
+add_test(NAME toolchain COMMAND pipeline_check)
